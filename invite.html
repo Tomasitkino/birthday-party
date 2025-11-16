@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Convite - Aniversário da Kira (5 anos)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul-escuro: #163b70;
+      --azul: #4a8ad9;
+      --azul-claro: #e9f2ff;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, sans-serif;
+      color: var(--azul-escuro);
+      background: radial-gradient(circle at 0% 0%, #e8f3ff 0%, #9bc4ff 40%, #264f95 80%, #0a2348 100%);
+      background-size: 200% 200%;
+      animation: bg-move 18s ease-in-out infinite alternate;
+      overflow-x: hidden;
+    }
+
+    @keyframes bg-move {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* ❄ Белые, большие и частые снежинки ❄ */
+    .snowflake {
+      position: fixed;
+      top: -10%;
+      color: #ffffff;
+      font-size: 3rem;          /* стало в 2 раза больше */
+      opacity: 0.9;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); }
+      100% { transform: translateY(110vh); }
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255,255,255,0.96);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(5, 25, 70, 0.35);
+      padding: 0 0 24px;
+      overflow: hidden;
+    }
+
+    /* БАННЕР */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background-image: url("banner-festa-frozen.jpg"); /* твой файл */
+      background-size: cover;
+      background-position: center;
+    }
+
+    .banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(6, 22, 60, 0.35),
+        rgba(6, 22, 60, 0.55)
+      );
+    }
+
+    .banner-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+      color: #ffffff;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .banner-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .banner-title {
+      font-family: "Marcellus", serif;
+      font-size: 1.9rem;
+      margin: 0;
+      text-shadow: 0 0 12px rgba(0,0,0,0.45);
+    }
+
+    .banner-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .content {
+      padding: 18px 20px 4px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      margin: 0;
+      color: #456391;
+      text-align: center;
+    }
+
+    .intro {
+      text-align: left;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #2b436d;
+    }
+
+    .intro p { margin: 0 0 10px; }
+
+    .cta-main { text-align: center; margin-top: 10px; }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4a8ad9, #7fb8ff);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 22px rgba(16, 60, 130, 0.35);
+    }
+
+    .btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .section {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #dde5f5;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #6a82aa;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .details p {
+      margin: 2px 0;
+      font-size: 0.95rem;
+      color: #273a5f;
+    }
+
+    .details a {
+      color: var(--azul);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .details a:hover {
+      text-decoration: underline;
+    }
+
+    /* 📦 Блок опроса с полупрозрачным "ледяным" фоном и анимацией */
+    .rsvp-box {
+      margin-top: 6px;
+      padding: 14px 14px 18px;
+      border-radius: 18px;
+      background-image: linear-gradient(
+        135deg,
+        rgba(15, 40, 90, 0.92),
+        rgba(111, 171, 244, 0.85)
+      );
+      background-size: 200% 200%;
+      animation: frost-glow 16s ease-in-out infinite alternate;
+      box-shadow: 0 10px 26px rgba(5, 25, 70, 0.45);
+      color: #f4f6ff;
+    }
+
+    @keyframes frost-glow {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* Если захочешь фон-картинку для опроса,
+       можно добавить сюда:
+       background-image: url("rsvp-bg.jpg");
+       background-size: cover;
+       background-position: center;
+       и убрать/ослабить градиент.
+    */
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-top: 9px;
+      margin-bottom: 2px;
+      color: #e3ecff;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #c3d3f0;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--azul);
+      box-shadow: 0 0 0 2px rgba(74, 138, 217, 0.4);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: #d3e0ff;
+      margin-top: 2px;
+    }
+
+    .btn-rsvp {
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    .contact {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #e3ecff;
+      text-align: center;
+    }
+
+    .contact a {
+      color: #ffffff;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #7988a8;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        border-radius: 18px;
+      }
+      .banner {
+        height: 150px;
+      }
+      .banner-title {
+        font-size: 1.6rem;
+      }
+      .content {
+        padding: 16px 14px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ❄ много больших белых снежинок -->
+  <div class="snowflake" style="left:3%;  animation-duration:16s; animation-delay:0s;">❄️</div>
+  <div class="snowflake" style="left:12%; animation-duration:19s; animation-delay:1s;">❄️</div>
+  <div class="snowflake" style="left:21%; animation-duration:17s; animation-delay:0.5s;">❄️</div>
+  <div class="snowflake" style="left:30%; animation-duration:18s; animation-delay:2s;">❄️</div>
+  <div class="snowflake" style="left:39%; animation-duration:15s; animation-delay:1.2s;">❄️</div>
+  <div class="snowflake" style="left:48%; animation-duration:20s; animation-delay:0.8s;">❄️</div>
+  <div class="snowflake" style="left:57%; animation-duration:17s; animation-delay:2.5s;">❄️</div>
+  <div class="snowflake" style="left:66%; animation-duration:19s; animation-delay:1.4s;">❄️</div>
+  <div class="snowflake" style="left:75%; animation-duration:16s; animation-delay:3s;">❄️</div>
+  <div class="snowflake" style="left:84%; animation-duration:18s; animation-delay:2.2s;">❄️</div>
+  <div class="snowflake" style="left:93%; animation-duration:21s; animation-delay:0.7s;">❄️</div>
+  <div class="snowflake" style="left:50%; animation-duration:23s; animation-delay:3.5s;">❄️</div>
+
+  <div class="page">
+    <div class="card">
+
+      <!-- БАННЕР -->
+      <div class="banner">
+        <div class="banner-text">
+          <div class="banner-tag">Convite de aniversário</div>
+          <h1 class="banner-title">Festa da Kira · 5 anos</h1>
+          <p class="banner-subtitle">Um dia especial no clima de Frozen ❄️</p>
+        </div>
+      </div>
+
+      <div class="content">
+        <p class="subtitle">
+          O aniversário da Kira está chegando e é com muito carinho
+          que te convidamos para um dia super especial.
+        </p>
+
+        <section class="intro">
+          <p>
+            Para nos ajudar a organizar tudo direitinho, pedimos que você
+            confirme a presença aqui pelo site. Assim conseguimos deixar esse
+            dia ainda mais perfeito para todos.
+          </p>
+          <p>
+            Não aceitamos “não” como resposta, viu? 😄
+          </p>
+        </section>
+
+        <div class="cta-main">
+          <a href="#rsvp" class="btn">Confirmar presença</a>
+        </div>
+
+        <section class="section">
+          <div class="section-title">Detalhes da festa</div>
+          <div class="details">
+            <p>📅 <strong>Data:</strong> 7 de dezembro de 2025</p>
+            <p>⏰ <strong>Horário:</strong> a partir das 14:00</p>
+            <p>📍 <strong>Local:</strong> Condomínio Jardim Albamar, Balneário Praia do Perequê</p>
+            <p>
+              Veja no
+              <a href="https://www.google.com/maps/search/?api=1&query=Condom%C3%ADnio+Jardim+Albamar,+Balneario+Praia+do+Perequ%C3%AA"
+                 target="_blank">
+                Google Maps
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <section id="rsvp" class="section rsvp">
+          <div class="section-title">Confirme sua presença</div>
+
+          <div class="rsvp-box">
+            <form onsubmit="enviarWhatsApp(); return false;">
+              <label for="nome">Nome da família / responsável</label>
+              <input id="nome" name="nome" type="text" placeholder="Digite seu nome" required />
+
+              <label for="presenca">Você vai à festa?</label>
+              <select id="presenca" name="presenca" required>
+                <option value="">Selecione uma opção</option>
+                <option value="Sim, com certeza!">Sim, com certeza!</option>
+                <option value="Talvez, ainda não tenho certeza">Talvez, ainda não tenho certeza</option>
+                <option value="Infelizmente não poderei ir">Infelizmente não poderei ir</option>
+              </select>
+
+              <label for="qtd">Quantas pessoas da família vão?</label>
+              <input id="qtd" name="qtd" type="number" min="1" placeholder="Ex: 2" />
+
+              <label for="carro">Vai de carro?</label>
+              <select id="carro" name="carro">
+                <option value="">Selecione uma opção</option>
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+              </select>
+
+              <label for="dados-carro">Dados do carro (marca e placa)</label>
+              <input id="dados-carro" name="dados-carro" type="text" placeholder="Ex: Hyundai HB20 - ABC1D23" />
+              <div class="hint">
+                Essas informações são para a portaria autorizar sua entrada no condomínio.
+              </div>
+
+              <label for="mensagem">Mensagem ou dúvida (opcional)</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Se tiver alguma dúvida, escreva aqui."></textarea>
+
+              <button type="submit" class="btn btn-rsvp">
+                Enviar confirmação pelo WhatsApp
+              </button>
+            </form>
+
+            <div class="contact">
+              Em caso de qualquer dúvida, fale diretamente comigo pelo WhatsApp:<br />
+              📲 <a href="https://wa.me/5511983978048" target="_blank">+55 11 98397-8048</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="footer">
+          Com carinho, Kira e família 💙
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function enviarWhatsApp() {
+      const nome = document.getElementById('nome').value.trim();
+      const presenca = document.getElementById('presenca').value;
+      const qtd = document.getElementById('qtd').value.trim();
+      const carro = document.getElementById('carro').value;
+      const dadosCarro = document.getElementById('dados-carro').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      let texto = 'Olá! Quero confirmar a presença para o aniversário da Kira.%0A%0A';
+
+      if (nome) texto += '👤 Nome: ' + nome + '%0A';
+      if (presenca) texto += '✅ Presença: ' + presenca + '%0A';
+      if (qtd) texto += '👨‍👩‍👧 Quantidade de pessoas: ' + qtd + '%0A';
+      if (carro) texto += '🚗 Vai de carro: ' + carro + '%0A';
+      if (dadosCarro) texto += '🔹 Dados do carro (marca e placa): ' + dadosCarro + '%0A';
+      if (mensagem) texto += '%0A💬 Mensagem: ' + mensagem + '%0A';
+
+      const url = 'https://wa.me/5511983978048?text=' + texto;
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>
